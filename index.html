@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wholesale Market</title>
+    <style>
+        /* Basic Reset & Font */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #007bff;
+        }
+
+        main {
+            padding: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #fff;
+            border-top: 1px solid #ddd;
+            color: #777;
+        }
+
+        /* Transitions & Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Login Form */
+        #login-section {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            max-width: 400px;
+            margin: 40px auto;
+        }
+
+        #login-section h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #login-error {
+            color: #dc3545;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Data Section */
+        #data-section {
+            display: none; /* Hidden by default */
+        }
+
+        #product-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        #product-table th, #product-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #product-table th {
+            background-color: #f8f9fa;
+        }
+
+        #product-table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <header class="container">
+        <h1>My Wholesale Market</h1>
+        <nav>
+            <span id="user-greeting"></span>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="login-section" class="fade-in">
+            <h2>Access Wholesale Data</h2>
+            <p>Please register or log in to view prices and supplier details.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Login / Register</button>
+                <p id="login-error">Invalid credentials. Please try again.</p>
+            </form>
+        </section>
+
+        <section id="data-section">
+            <h2>Product Database</h2>
+            <table id="product-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>SKU</th>
+                        <th>Price (AED)</th>
+                        <th>Supplier</th>
+                    </tr>
+                </thead>
+                <tbody id="product-list">
+                    <!-- Product data will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Wholesale Market</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- DOM Elements ---
+        const loginSection = document.getElementById('login-section');
+        const dataSection = document.getElementById('data-section');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const userGreeting = document.getElementById('user-greeting');
+        const usernameInput = document.getElementById('username');
+        const productList = document.getElementById('product-list');
+
+        // --- Fake Data ---
+        // In a real application, this would come from a secure backend.
+        const FAKE_USER = {
+            username: 'user',
+            password: 'password'
+        };
+
+        const FAKE_PRODUCTS = [
+            { name: 'Fresh Chicken', sku: 'CHK-001', price: 7.00, supplier: 'Al-Ain Farms' },
+            { name: 'Organic Eggs (30 pcs)', sku: 'EGG-015', price: 25.50, supplier: 'Local Harvest UAE' },
+            { name: 'Basmati Rice (5kg)', sku: 'RCE-502', price: 40.00, supplier: 'India Gate' },
+            { name: 'Olive Oil (1L)', sku: 'OIL-110', price: 35.75, supplier: 'Borges' },
+            { name: 'Mineral Water (24x500ml)', sku: 'WTR-245', price: 12.00, supplier: 'Masafi' }
+        ];
+
+        // --- Functions ---
+        function renderProducts() {
+            // Clear existing products
+            productList.innerHTML = '';
+
+            // Render each product as a table row
+            FAKE_PRODUCTS.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.name}</td>
+                    <td>${product.sku}</td>
+                    <td>${product.price.toFixed(2)}</td>
+                    <td>${product.supplier}</td>
+                `;
+                productList.appendChild(row);
+            });
+        }
+
+        // --- Event Listener for Login Form ---
+        loginForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent page reload
+
+            const username = usernameInput.value;
+            const password = document.getElementById('password').value;
+
+            // --- Fake Authentication ---
+            if (username === FAKE_USER.username && password === FAKE_USER.password) {
+                // Successful login
+                loginError.style.display = 'none';
+                loginSection.style.display = 'none';
+
+                userGreeting.textContent = `Welcome, ${username}!`;
+
+                // Show and populate the data section
+                dataSection.style.display = 'block';
+                dataSection.classList.add('fade-in');
+                renderProducts();
+
+            } else {
+                // Failed login
+                loginError.style.display = 'block';
+            }
+        });
+    });
+    </script>
+</body>
+</html>
